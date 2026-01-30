@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notes — Weather App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="left">
+      <h1 class="app-title">Notes</h1>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search title or content..." aria-label="Search notes" />
+      </div>
+    </div>
+
+    <div class="right">
+      <button id="addBtn" class="btn primary" aria-label="Add new note">+ New</button>
+      <button id="themeToggle" class="btn" aria-pressed="false" title="Toggle dark mode">🌙</button>
+      <div id="weatherWidget" class="weather" aria-hidden="false">
+        <div class="temp">--°</div>
+        <div class="desc">Loading weather…</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <label for="tagFilter">Filter tags:</label>
+      <div id="tagFilter" class="tag-list" role="list"></div>
+    </section>
+
+    <section id="notesGrid" class="notes-grid" aria-live="polite">
+      <!-- Note cards injected here -->
+    </section>
+  </main>
+
+  <!-- Note Modal -->
+  <div id="noteModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h2 id="modalTitle">New note</h2>
+        <button id="closeModal" class="btn" aria-label="Close">✕</button>
+      </header>
+
+      <form id="noteForm" class="modal-body">
+        <label>
+          Title
+          <input id="noteTitle" name="title" required maxlength="120" placeholder="Enter title" />
+        </label>
+
+        <label>
+          Tags (comma separated)
+          <input id="noteTags" name="tags" placeholder="work, personal, idea" />
+        </label>
+
+        <label>
+          Content
+          <textarea id="noteContent" name="content" rows="8" placeholder="Write your note here..." required></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="deleteBtn" class="btn danger" hidden>Delete</button>
+          <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <template id="noteCardTemplate">
+    <article class="note-card" tabindex="0">
+      <div class="note-meta">
+        <h3 class="note-title"></h3>
+        <div class="note-tags" aria-hidden="true"></div>
+      </div>
+      <p class="note-excerpt"></p>
+      <footer class="note-footer">
+        <time class="note-time"></time>
+        <div class="card-actions">
+          <button class="btn small edit">Edit</button>
+          <button class="btn small" data-action="share">Share</button>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <script src="notes.js" defer></script>
+</body>
+</html>
